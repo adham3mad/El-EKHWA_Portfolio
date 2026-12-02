@@ -143,30 +143,106 @@ export const units: { code: string; name: Bilingual; image: string | null }[] = 
   { code: 'MSF', name: { ar: 'وحدة تحكم', en: 'Control module' }, image: null },
 ]
 
-export const truckGenerations = ['MP1', 'MP2', 'MP3', 'MP4', 'MP5']
+export const truckGenerations: { code: string; image: string; alt: Bilingual }[] = [
+  {
+    code: 'MP1',
+    image: '/images/trucks/mp1.jpg',
+    alt: { ar: 'شاحنة مرسيدس بنز أكتروس جيل MP1', en: 'Mercedes-Benz Actros MP1 truck' },
+  },
+  {
+    code: 'MP2',
+    image: '/images/trucks/mp2.jpg',
+    alt: { ar: 'شاحنة مرسيدس بنز أكتروس جيل MP2', en: 'Mercedes-Benz Actros MP2 truck' },
+  },
+  {
+    code: 'MP3',
+    image: '/images/trucks/mp3.jpg',
+    alt: { ar: 'شاحنة مرسيدس بنز أكتروس جيل MP3', en: 'Mercedes-Benz Actros MP3 truck' },
+  },
+  {
+    code: 'MP4',
+    image: '/images/trucks/mp4.jpg',
+    alt: { ar: 'شاحنة مرسيدس بنز أكتروس جيل MP4', en: 'Mercedes-Benz Actros MP4 truck' },
+  },
+  {
+    code: 'MP5',
+    image: '/images/trucks/mp5.jpg',
+    alt: { ar: 'شاحنة مرسيدس بنز أكتروس جيل MP5', en: 'Mercedes-Benz Actros MP5 truck' },
+  },
+]
 
 export const workshop: {
   equipment: { icon: EquipmentIconKey; title: Bilingual; image: string | null }[]
 } = {
   equipment: [
-    { icon: 'office', title: { ar: 'مكتب الفحص والإصلاح', en: 'Inspection and repair office' }, image: null },
+    { icon: 'office', title: { ar: 'مكتب الفحص والإصلاح', en: 'Inspection and repair office' }, image: '/images/مكتب الفحص.jpg' },
     { icon: 'cable', title: { ar: 'حائط الوصلات والكلاسترات', en: 'Connector and cluster wall' }, image: null },
     { icon: 'programming', title: { ar: 'برمجة الوحدات بجهاز OBDSTAR', en: 'Unit programming with OBDSTAR' }, image: null },
     { icon: 'workspace', title: { ar: 'مكان الشغل من زاوية تانية', en: 'Workspace from another angle' }, image: null },
   ],
 }
 
-export const repairWork: { icon: RepairIconKey; title: Bilingual; image: string | null }[] = [
-  { icon: 'zap', title: { ar: 'بورد كلاستر والإضاءة شغالة', en: 'Cluster board with working lighting' }, image: null },
-  { icon: 'gauge', title: { ar: 'كلاستر شغال بعد الإصلاح', en: 'Cluster working after repair' }, image: null },
-  { icon: 'flame', title: { ar: 'بورد محروق', en: 'Burnt board' }, image: null },
-  { icon: 'wrench', title: { ar: 'إصلاح شريط WABCO', en: 'WABCO strip repair' }, image: null },
-  { icon: 'droplets', title: { ar: 'تآكل على البورد', en: 'Corrosion on the board' }, image: null },
-  { icon: 'cable', title: { ar: 'وحدة عليها صفوف لحام، وبعد إصلاحها', en: 'Unit with solder rows, after repair' }, image: null },
-  { icon: 'scan', title: { ar: 'وش كلاستر متضرر', en: 'Damaged cluster face' }, image: null },
-  { icon: 'droplet', title: { ar: 'بورد عليه غراء على الكباسيتورز', en: 'Board with glue on the capacitors' }, image: null },
-  { icon: 'cpu', title: { ar: 'بورد وحدة Temic', en: 'Temic unit board' }, image: null },
-  { icon: 'toggle', title: { ar: 'بورد سويتشات', en: 'Switch board' }, image: null },
+export const repairWork: { icon: RepairIconKey; title: Bilingual; image: string; alt: Bilingual }[] = [
+  {
+    icon: 'zap',
+    title: { ar: 'بورد كلاستر والإضاءة شغالة', en: 'Cluster board with working lighting' },
+    image: '/images/work/cluster-lit.jpg',
+    alt: { ar: 'كلاستر مرسيدس أكتروس مضاء بعد الفحص', en: 'Mercedes Actros instrument cluster illuminated during testing' },
+  },
+  {
+    icon: 'gauge',
+    title: { ar: 'كلاستر شغال بعد الإصلاح', en: 'Cluster working after repair' },
+    image: '/images/work/cluster-working.jpg',
+    alt: { ar: 'عداد وكلاستر مرسيدس أكتروس يعمل بعد الإصلاح', en: 'Mercedes Actros speedometer cluster working after repair' },
+  },
+  {
+    icon: 'flame',
+    title: { ar: 'بورد محروق', en: 'Burnt board' },
+    image: '/images/work/burnt-board.jpg',
+    alt: { ar: 'تلف واحتراق على بورد إلكتروني بسبب قصر كهربائي', en: 'Burnt circuit board damage caused by an electrical short' },
+  },
+  {
+    icon: 'wrench',
+    title: { ar: 'إصلاح شريط WABCO', en: 'WABCO strip repair' },
+    image: '/images/work/flex-cable.jpg',
+    alt: { ar: 'شريط توصيل مرن لوحدات التحكم والعدادات', en: 'Flat flex ribbon strip for control unit and display repair' },
+  },
+  {
+    icon: 'droplets',
+    title: { ar: 'تآكل على البورد', en: 'Corrosion on the board' },
+    image: '/images/work/corrosion.jpg',
+    alt: { ar: 'تآكل وأكسدة على أرجل الآيسيهات ومسارات البورد', en: 'Corrosion on IC pins and circuit board traces' },
+  },
+  {
+    icon: 'cable',
+    title: { ar: 'وحدة عليها صفوف لحام، وبعد إصلاحها', en: 'Unit with solder rows, after repair' },
+    image: '/images/work/solder-rows.jpg',
+    alt: { ar: 'لحام صفوف أرجل آيسي بدقة على البورد بعد الإصلاح', en: 'Precision soldered IC pin rows on a circuit board after repair' },
+  },
+  {
+    icon: 'scan',
+    title: { ar: 'وش كلاستر متضرر', en: 'Damaged cluster face' },
+    image: '/images/work/damaged-cluster.jpg',
+    alt: { ar: 'تابلوه وكلاستر شاحنة مرسيدس أكتروس أثناء الفحص', en: 'Mercedes-Benz Actros cockpit and instrument cluster panel' },
+  },
+  {
+    icon: 'droplet',
+    title: { ar: 'بورد عليه غراء على الكباسيتورز', en: 'Board with glue on the capacitors' },
+    image: '/images/work/capacitors.jpg',
+    alt: { ar: 'مكثفات مثبتة على بورد إلكتروني', en: 'Electrolytic capacitors mounted on a control circuit board' },
+  },
+  {
+    icon: 'cpu',
+    title: { ar: 'بورد وحدة Temic', en: 'Temic unit board' },
+    image: '/images/work/temic-top.jpg',
+    alt: { ar: 'بورد كنترول محرك ديزل من الداخل وسوكت التوصيل', en: 'Diesel engine control unit PCB showing components and multi-pin connector' },
+  },
+  {
+    icon: 'toggle',
+    title: { ar: 'بورد سويتشات', en: 'Switch board' },
+    image: '/images/work/switch-board.jpg',
+    alt: { ar: 'مفتاح لحام سطحي على بورد إلكتروني', en: 'Surface-mount tactile switch soldered on a control PCB' },
+  },
 ]
 
 export const photos: Record<'hero' | 'workshop', { src: string | null; alt: Bilingual }> = {
@@ -178,10 +254,10 @@ export const photos: Record<'hero' | 'workshop', { src: string | null; alt: Bili
     },
   },
   workshop: {
-    src: null,
+    src: '/images/مكتب الفحص.jpg',
     alt: {
-      ar: 'فني يبرمج وحدة تحكم شاحنة من لابتوب في ورشة الصيانة',
-      en: 'Technician programming a truck control unit from a laptop in the workshop',
+      ar: 'مكتب الفحص والإصلاح وبوردات الكنترول وأجهزة البرمجة في مركز الإخوة',
+      en: 'Inspection and repair desk with control unit boards and programming tools at Al-Ekhwa Center',
     },
   },
 }

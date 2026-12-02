@@ -1,16 +1,14 @@
 'use client'
 
-import { MessageCircle } from 'lucide-react'
 import Image from 'next/image'
 import { useI18n } from '@/components/i18n-provider'
 import { Reveal } from '@/components/reveal'
 import { buttonVariants } from '@/components/ui/button'
-import { contacts, hero, photos, ui } from '@/lib/content'
+import { hero, photos, ui } from '@/lib/content'
 import { cn } from '@/lib/utils'
 
 export function HeroSection() {
   const { t } = useI18n()
-  const primaryContact = contacts[0]
 
   return (
     <section id="top" className="relative isolate overflow-hidden">
@@ -51,17 +49,8 @@ export function HeroSection() {
           <Reveal delay={300}>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
-                href={`https://wa.me/${primaryContact.international}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(buttonVariants({ size: 'lg' }), 'h-12 px-5 text-base transition-transform hover:-translate-y-0.5')}
-              >
-                <MessageCircle aria-hidden="true" />
-                {t(hero.primaryCta)}
-              </a>
-              <a
                 href="#contact"
-                className={cn(buttonVariants({ variant: 'outline', size: 'lg' }), 'h-12 px-5 text-base')}
+                className={cn(buttonVariants({ size: 'lg' }), 'h-12 px-5 text-base transition-transform hover:-translate-y-0.5')}
               >
                 {t(hero.secondaryCta)}
               </a>
