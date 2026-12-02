@@ -1,0 +1,52 @@
+'use client'
+
+import Image from 'next/image'
+import { useI18n } from '@/components/i18n-provider'
+import { Reveal } from '@/components/reveal'
+import { SectionHeading } from '@/components/section-heading'
+import { equipmentIcons } from '@/lib/icons'
+import { photos, sections, workshop } from '@/lib/content'
+
+export function WorkshopSection() {
+  const { t } = useI18n()
+
+  return (
+    <section id="workshop" className="border-t border-border bg-muted/40">
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <SectionHeading {...sections.workshop} />
+
+        <div className="mt-12 grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <Reveal>
+            <div className="relative aspect-4/3 overflow-hidden rounded-3xl border border-border bg-card shadow-xl">
+              <Image
+                src={photos.workshop.src}
+                alt={t(photos.workshop.alt)}
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover transition-transform duration-700 hover:scale-105"
+              />
+            </div>
+          </Reveal>
+
+          <ul className="grid gap-3">
+            {workshop.equipment.map((item, index) => {
+              const Icon = equipmentIcons[item.icon]
+              return (
+                <li key={item.title.en}>
+                  <Reveal delay={index * 100}>
+                    <div className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-primary/50">
+                      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+                        <Icon aria-hidden="true" className="size-5" />
+                      </span>
+                      <span className="font-medium">{t(item.title)}</span>
+                    </div>
+                  </Reveal>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      </div>
+    </section>
+  )
+}
