@@ -1,5 +1,6 @@
 'use client'
 
+import { Wrench } from 'lucide-react'
 import Image from 'next/image'
 import { useI18n } from '@/components/i18n-provider'
 import { Reveal } from '@/components/reveal'
@@ -18,13 +19,19 @@ export function WorkshopSection() {
         <div className="mt-12 grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <Reveal>
             <div className="relative aspect-4/3 overflow-hidden rounded-3xl border border-border bg-card shadow-xl">
-              <Image
-                src={photos.workshop.src}
-                alt={t(photos.workshop.alt)}
-                fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover transition-transform duration-700 hover:scale-105"
-              />
+              {photos.workshop.src ? (
+                <Image
+                  src={photos.workshop.src}
+                  alt={t(photos.workshop.alt)}
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-700 hover:scale-105"
+                />
+              ) : (
+                <div className="absolute inset-0 grid place-items-center bg-linear-to-br from-primary/20 via-card to-muted">
+                  <Wrench aria-hidden="true" className="size-16 text-primary/70" />
+                </div>
+              )}
             </div>
           </Reveal>
 

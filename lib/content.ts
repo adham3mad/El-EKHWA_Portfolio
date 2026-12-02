@@ -165,16 +165,16 @@ export const repairWork: { icon: RepairIconKey; title: Bilingual }[] = [
   { icon: 'toggle', title: { ar: 'بورد سويتشات', en: 'Switch board' } },
 ]
 
-export const photos = {
+export const photos: Record<'hero' | 'workshop', { src: string | null; alt: Bilingual }> = {
   hero: {
-    src: '/images/technician-1.png',
+    src: null,
     alt: {
       ar: 'فني يفحص بورد كنترول شاحنة مرسيدس أكتروس بعدسة مكبرة',
       en: 'Technician inspecting an Actros control board with a magnifier',
     },
   },
   workshop: {
-    src: '/images/technician-2.png',
+    src: null,
     alt: {
       ar: 'فني يبرمج وحدة تحكم شاحنة من لابتوب في ورشة الصيانة',
       en: 'Technician programming a truck control unit from a laptop in the workshop',
