@@ -84,14 +84,22 @@ export function HeroSection() {
 
         <Reveal delay={200} className="relative mx-auto w-full max-w-md lg:max-w-none">
           <div className="animate-float-slow relative aspect-4/5 overflow-hidden rounded-3xl border border-border bg-card shadow-2xl">
-            <Image
-              src={photos.hero.src}
-              alt={t(photos.hero.alt)}
-              fill
-              priority
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              className="object-cover"
-            />
+            {photos.hero.src ? (
+              <Image
+                src={photos.hero.src}
+                alt={t(photos.hero.alt)}
+                fill
+                priority
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                className="object-cover"
+              />
+            ) : (
+              <div className="absolute inset-0 grid place-items-center bg-linear-to-br from-primary/25 via-card to-card">
+                <span aria-hidden="true" dir="ltr" className="text-7xl font-bold text-primary">
+                  AE
+                </span>
+              </div>
+            )}
           </div>
           <div className="absolute -bottom-5 start-4 rounded-2xl border border-border bg-card/90 px-4 py-3 shadow-lg backdrop-blur">
             <p className="text-xs text-muted-foreground">{t(ui.supportedGenerations)}</p>

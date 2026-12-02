@@ -53,6 +53,8 @@ export const ui = {
   generation: { ar: 'الجيل', en: 'Generation' },
   supportedGenerations: { ar: 'الأجيال المدعومة', en: 'Supported generations' },
   rights: { ar: 'جميع الحقوق محفوظة', en: 'All rights reserved' },
+  viewPhoto: { ar: 'عرض الصورة', en: 'View photo' },
+  closePreview: { ar: 'إغلاق', en: 'Close' },
 }
 
 export const hero = {
@@ -132,49 +134,51 @@ export const services: { icon: ServiceIconKey; title: Bilingual }[] = [
   { icon: 'package', title: { ar: 'بيع وشراء قطع الغيار', en: 'Buying, selling and spare parts' } },
 ]
 
-export const units: { code: string; name: Bilingual }[] = [
-  { code: 'MR', name: { ar: 'كنترول المحرك', en: 'Engine control unit' } },
-  { code: 'FR', name: { ar: 'كنترول القيادة', en: 'Driving control unit' } },
-  { code: 'GS', name: { ar: 'كنترول ناقل الحركة', en: 'Transmission control unit' } },
-  { code: 'GM', name: { ar: 'وحدة تحكم', en: 'Control module' } },
-  { code: 'FM / HM', name: { ar: 'وحدة تحكم', en: 'Control module' } },
-  { code: 'MSF', name: { ar: 'وحدة تحكم', en: 'Control module' } },
+export const units: { code: string; name: Bilingual; image: string | null }[] = [
+  { code: 'MR', name: { ar: 'كنترول المحرك', en: 'Engine control unit' }, image: null },
+  { code: 'FR', name: { ar: 'كنترول القيادة', en: 'Driving control unit' }, image: null },
+  { code: 'GS', name: { ar: 'كنترول ناقل الحركة', en: 'Transmission control unit' }, image: null },
+  { code: 'GM', name: { ar: 'وحدة تحكم', en: 'Control module' }, image: null },
+  { code: 'FM / HM', name: { ar: 'وحدة تحكم', en: 'Control module' }, image: null },
+  { code: 'MSF', name: { ar: 'وحدة تحكم', en: 'Control module' }, image: null },
 ]
 
 export const truckGenerations = ['MP1', 'MP2', 'MP3', 'MP4', 'MP5']
 
-export const workshop = {
+export const workshop: {
+  equipment: { icon: EquipmentIconKey; title: Bilingual; image: string | null }[]
+} = {
   equipment: [
-    { icon: 'office' as EquipmentIconKey, title: { ar: 'مكتب الفحص والإصلاح', en: 'Inspection and repair office' } },
-    { icon: 'cable' as EquipmentIconKey, title: { ar: 'حائط الوصلات والكلاسترات', en: 'Connector and cluster wall' } },
-    { icon: 'programming' as EquipmentIconKey, title: { ar: 'برمجة الوحدات بجهاز OBDSTAR', en: 'Unit programming with OBDSTAR' } },
-    { icon: 'workspace' as EquipmentIconKey, title: { ar: 'مكان الشغل من زاوية تانية', en: 'Workspace from another angle' } },
+    { icon: 'office', title: { ar: 'مكتب الفحص والإصلاح', en: 'Inspection and repair office' }, image: null },
+    { icon: 'cable', title: { ar: 'حائط الوصلات والكلاسترات', en: 'Connector and cluster wall' }, image: null },
+    { icon: 'programming', title: { ar: 'برمجة الوحدات بجهاز OBDSTAR', en: 'Unit programming with OBDSTAR' }, image: null },
+    { icon: 'workspace', title: { ar: 'مكان الشغل من زاوية تانية', en: 'Workspace from another angle' }, image: null },
   ],
 }
 
-export const repairWork: { icon: RepairIconKey; title: Bilingual }[] = [
-  { icon: 'zap', title: { ar: 'بورد كلاستر والإضاءة شغالة', en: 'Cluster board with working lighting' } },
-  { icon: 'gauge', title: { ar: 'كلاستر شغال بعد الإصلاح', en: 'Cluster working after repair' } },
-  { icon: 'flame', title: { ar: 'بورد محروق', en: 'Burnt board' } },
-  { icon: 'wrench', title: { ar: 'إصلاح شريط WABCO', en: 'WABCO strip repair' } },
-  { icon: 'droplets', title: { ar: 'تآكل على البورد', en: 'Corrosion on the board' } },
-  { icon: 'cable', title: { ar: 'وحدة عليها صفوف لحام، وبعد إصلاحها', en: 'Unit with solder rows, after repair' } },
-  { icon: 'scan', title: { ar: 'وش كلاستر متضرر', en: 'Damaged cluster face' } },
-  { icon: 'droplet', title: { ar: 'بورد عليه غراء على الكباسيتورز', en: 'Board with glue on the capacitors' } },
-  { icon: 'cpu', title: { ar: 'بورد وحدة Temic', en: 'Temic unit board' } },
-  { icon: 'toggle', title: { ar: 'بورد سويتشات', en: 'Switch board' } },
+export const repairWork: { icon: RepairIconKey; title: Bilingual; image: string | null }[] = [
+  { icon: 'zap', title: { ar: 'بورد كلاستر والإضاءة شغالة', en: 'Cluster board with working lighting' }, image: null },
+  { icon: 'gauge', title: { ar: 'كلاستر شغال بعد الإصلاح', en: 'Cluster working after repair' }, image: null },
+  { icon: 'flame', title: { ar: 'بورد محروق', en: 'Burnt board' }, image: null },
+  { icon: 'wrench', title: { ar: 'إصلاح شريط WABCO', en: 'WABCO strip repair' }, image: null },
+  { icon: 'droplets', title: { ar: 'تآكل على البورد', en: 'Corrosion on the board' }, image: null },
+  { icon: 'cable', title: { ar: 'وحدة عليها صفوف لحام، وبعد إصلاحها', en: 'Unit with solder rows, after repair' }, image: null },
+  { icon: 'scan', title: { ar: 'وش كلاستر متضرر', en: 'Damaged cluster face' }, image: null },
+  { icon: 'droplet', title: { ar: 'بورد عليه غراء على الكباسيتورز', en: 'Board with glue on the capacitors' }, image: null },
+  { icon: 'cpu', title: { ar: 'بورد وحدة Temic', en: 'Temic unit board' }, image: null },
+  { icon: 'toggle', title: { ar: 'بورد سويتشات', en: 'Switch board' }, image: null },
 ]
 
-export const photos = {
+export const photos: Record<'hero' | 'workshop', { src: string | null; alt: Bilingual }> = {
   hero: {
-    src: '/images/technician-1.png',
+    src: null,
     alt: {
       ar: 'فني يفحص بورد كنترول شاحنة مرسيدس أكتروس بعدسة مكبرة',
       en: 'Technician inspecting an Actros control board with a magnifier',
     },
   },
   workshop: {
-    src: '/images/technician-2.png',
+    src: null,
     alt: {
       ar: 'فني يبرمج وحدة تحكم شاحنة من لابتوب في ورشة الصيانة',
       en: 'Technician programming a truck control unit from a laptop in the workshop',
