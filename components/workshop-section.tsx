@@ -3,6 +3,7 @@
 import { Wrench } from 'lucide-react'
 import Image from 'next/image'
 import { useI18n } from '@/components/i18n-provider'
+import { MediaFrame } from '@/components/media-frame'
 import { Reveal } from '@/components/reveal'
 import { SectionHeading } from '@/components/section-heading'
 import { equipmentIcons } from '@/lib/icons'
@@ -41,11 +42,19 @@ export function WorkshopSection() {
               return (
                 <li key={item.title.en}>
                   <Reveal delay={index * 100}>
-                    <div className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-primary/50">
-                      <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
-                        <Icon aria-hidden="true" className="size-5" />
+                    <div className="flex items-center gap-4 rounded-2xl border border-border bg-card p-3 transition-colors hover:border-primary/50">
+                      <MediaFrame
+                        src={item.image}
+                        alt={item.title}
+                        sizes="(min-width: 640px) 96px, 80px"
+                        className="size-20 shrink-0 sm:size-24"
+                      />
+                      <span className="flex min-w-0 items-center gap-3">
+                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+                          <Icon aria-hidden="true" className="size-5" />
+                        </span>
+                        <span className="font-medium leading-snug">{t(item.title)}</span>
                       </span>
-                      <span className="font-medium">{t(item.title)}</span>
                     </div>
                   </Reveal>
                 </li>
